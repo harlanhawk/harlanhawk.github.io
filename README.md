@@ -1,21 +1,18 @@
 # HARLAN HAWK — Official Author Website
 
-This repository contains the English-only official website for HARLAN HAWK.
+English-only official author website with a responsive promotional banner slider, book catalogue, individual book pages, and a secure Supabase-backed admin dashboard.
 
-## Files
-- `index.html` — website homepage
-- `style.css` — website styling
-- `brand-logo.png` — author logo
-- `author-hero.jpg` — homepage author image
-- `book-cover-en.jpg` — English book cover
-- `social-preview.jpg` — social sharing / video poster image
-- `TRAPPED_IN_A_MANS_BODY_Storyboard_Corrected_Final_ArticFoxMusic.mp4` — cinematic trailer
-- `TRAPPED_IN_A_MANS_BODY_Trailer_ENGLISH_REPAIRED_FINAL.mp4` — English trailer
+## Main pages
+- `index.html` — homepage, featured videos/promotions, about, selected books, coming next, contact.
+- `books.html` — all published books.
+- `book.html?id=<book-id>` — individual book details.
+- `admin/` — protected content management dashboard.
 
-## Publish with GitHub Pages
-1. Back up the current repository files.
-2. Upload the files in this package to the repository root, replacing `index.html`, `style.css`, and the matching assets.
-3. Commit the changes.
-4. Wait for GitHub Pages to finish deploying, then refresh https://harlanhawk.github.io/.
+## Before the admin features can work
+1. Create a Supabase project.
+2. Add the Project URL and anon/publishable key to `site-config.js`.
+3. Run `supabase-setup.sql` in the Supabase SQL Editor.
+4. Create the administrator in Supabase Authentication → Users and disable public sign-ups.
+5. Follow `SETUP-GUIDE.md` for details.
 
-The website now presents only the English edition of *TRAPPED IN A MAN'S BODY*.
+Never place the Supabase service-role key in this repository. The admin login uses the administrator email and password via Supabase Auth.
