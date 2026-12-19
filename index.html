@@ -10,11 +10,21 @@
 <body>
 <header class="site-header"><a class="brand" href="index.html"><img src="brand-logo.png" alt="HARLAN HAWK"></a><button class="menu-toggle" aria-label="Open navigation" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button><nav class="main-nav"><a href="#about">About</a><a href="books.html">Books</a><a href="#promotions">Promotions</a><a href="#coming">Coming Next</a><a href="#contact">Contact</a></nav></header>
 <main id="top">
-<section class="hero"><div class="hero-copy"><p class="eyebrow">AUTHOR • NOVELIST</p><h1>HARLAN<br><span>HAWK</span></h1><p class="tagline">Stories beyond the obvious.</p><p class="hero-text">Stories driven by imagination, human nature, and the unexpected turns of life.</p><a class="button" href="books.html">Explore the Books</a></div><div class="hero-image-wrap hero-portraits">
-<div class="hero-frame" aria-hidden="true"></div>
-<figure class="hero-portrait hero-portrait-real"><img src="author-real-portrait.webp" alt="Harlan Hawk, the author" fetchpriority="high"></figure>
-<figure class="hero-portrait hero-portrait-symbolic"><img src="author-hero.jpg" alt="A symbolic portrait representing the Harlan Hawk author identity" loading="eager"></figure>
-</div></section>
+<section class="hero hero-triad" aria-label="Harlan Hawk author introduction">
+  <figure class="hero-side hero-side-real">
+    <img src="author-real-portrait.webp" alt="Harlan Hawk" fetchpriority="high">
+  </figure>
+  <div class="hero-copy">
+    <p class="eyebrow">AUTHOR • NOVELIST</p>
+    <h1>HARLAN<br><span>HAWK</span></h1>
+    <p class="tagline">Stories beyond the obvious.</p>
+    <p class="hero-text">Stories driven by imagination, human nature, and the unexpected turns of life.</p>
+    <a class="button" href="books.html">Explore the Books</a>
+  </div>
+  <figure class="hero-side hero-side-symbolic">
+    <img src="author-hero.jpg" alt="A symbolic portrait representing the Harlan Hawk author identity" loading="eager">
+  </figure>
+</section>
 <section class="promo-section" id="promotions"><div class="section-label">FEATURED • WATCH • DISCOVER</div><div class="promo-shell"><button class="slider-arrow prev" aria-label="Previous feature">‹</button><div id="promo-slider" class="promo-slider"><div class="promo-loading">Loading featured stories…</div></div><button class="slider-arrow next" aria-label="Next feature">›</button></div><div class="slider-dots" id="slider-dots"></div></section>
 <section class="section about" id="about"><div class="section-label">01 / ABOUT</div><div class="section-content"><h2>Stories beyond the obvious.</h2><p>HARLAN HAWK is a storyteller fascinated by the complexity of human nature and the unpredictable ways people respond to the circumstances that shape their lives.</p><p>His stories move freely across genres, blending imagination, mystery, suspense, crime, drama, and unexpected twists to create compelling reading experiences.</p><p>Every story begins with a journey into the unknown. Beneath the plot, readers may discover deeper reflections on human emotions, choices, relationships, and the contradictions that define us.</p><p>He believes that a great story should first captivate the reader, then leave something behind to think about long after the final page.</p><p><strong>The story comes first. The meaning stays beyond it.</strong></p></div></section>
 <section class="section books-home" id="books"><div class="section-label">02 / BOOKS</div><div class="section-content"><div class="section-heading-row"><div><p class="series">SELECTED WORKS</p><h2>Stories worth discovering.</h2></div><a class="button" href="books.html">Explore All Books</a></div><div class="book-grid" id="featured-books"><div class="promo-loading">Loading books…</div></div></div></section>
