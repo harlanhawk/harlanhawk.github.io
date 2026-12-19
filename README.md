@@ -16,3 +16,9 @@ English-only official author website with a responsive promotional banner slider
 5. Follow `SETUP-GUIDE.md` for details.
 
 Never place the Supabase service-role key in this repository. The admin login uses the administrator email and password via Supabase Auth.
+
+
+## Homepage author portraits
+- `author-real-portrait.webp` — the author's real portrait, displayed on the left.
+- `author-hero.jpg` — the existing symbolic author portrait, displayed on the right.
+Both files are used by the homepage hero section and should be uploaded to the repository root together with `index.html` and `style.css`.

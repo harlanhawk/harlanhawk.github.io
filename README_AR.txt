@@ -12,4 +12,4 @@
 5. احفظ التغييرات عبر Commit changes.
 6. انتظر حتى يكتمل نشر GitHub Pages، ثم افتح https://harlanhawk.github.io/ وحدث الصفحة تحديثًا قويًا.
 
-مهم: لا تحذف ملفات الموقع الأخرى مثل style.css وbrand-logo.png وauthor-hero.jpg وbook-cover-en.jpg وbook-cover-ar.jpg وsocial-preview.jpg؛ فالصفحة الجديدة تستمر في استخدامها.
+مهم: الصفحة الرئيسية تعرض الآن صورتين متجاورتين في قسم الواجهة: الصورة الشخصية ذات الخلفية السوداء على اليسار (author-real-portrait.webp)، والصورة الرمزية الأصلية على اليمين (author-hero.jpg). ارفع الملفين مع index.html وstyle.css، ولا تحذف أيّاً منهما.
