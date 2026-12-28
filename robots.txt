@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://harlanhawk.github.io/sitemap.xml
