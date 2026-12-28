@@ -75,7 +75,8 @@ async function renderSiteSettings(){
   const footerIg=document.querySelector('.footer-social a[href*="instagram.com"]');if(footerIg)footerIg.href=values.contact_instagram;
  }
 }
-\nfunction counter(){const out=document.getElementById('visitor-count-number');if(!out)return;fetch('https://harlanhawk.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>out.textContent=d.count).catch(()=>out.textContent='Currently unavailable');}
+
+function counter(){const out=document.getElementById('visitor-count-number');if(!out)return;fetch('https://harlanhawk.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>out.textContent=d.count).catch(()=>out.textContent='Currently unavailable');}
 document.addEventListener('DOMContentLoaded',()=>{renderBooks();renderCatalogue();renderDetail();renderBanners();renderSiteSettings();counter();});
 window.HH={client,ready};
 })();
