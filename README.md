@@ -1,24 +1,26 @@
-# HARLAN HAWK — Official Author Website
+# HARLAN HAWK — Official Website
 
-English-only official author website with a responsive promotional banner slider, book catalogue, individual book pages, and a secure Supabase-backed admin dashboard.
+Static website hosted on GitHub Pages.
 
-## Main pages
-- `index.html` — homepage, featured videos/promotions, about, selected books, coming next, contact.
-- `books.html` — all published books.
-- `book.html?id=<book-id>` — individual book details.
-- `admin/` — protected content management dashboard.
+## Deployment
+1. Download and extract this ZIP.
+2. Open the extracted `harlanhawk.github.io-main` folder.
+3. Upload the **contents of that folder** to the root of the GitHub Pages repository (not the containing folder).
+4. Confirm `index.html`, `site.js`, `style.css`, `site-config.js`, and the media files are at the repository root.
+5. Wait for GitHub Pages to deploy, then hard-refresh the site with Ctrl+F5.
 
-## Before the admin features can work
-1. Create a Supabase project.
-2. Add the Project URL and anon/publishable key to `site-config.js`.
-3. Run `supabase-setup.sql` in the Supabase SQL Editor.
-4. Create the administrator in Supabase Authentication → Users and disable public sign-ups.
-5. Follow `SETUP-GUIDE.md` for details.
+## Included pages
+- `index.html` — homepage
+- `books.html` — book catalogue
+- `book.html` — book details
+- `admin/` — Supabase-authenticated content dashboard
 
-Never place the Supabase service-role key in this repository. The admin login uses the administrator email and password via Supabase Auth.
+## Supabase
+The existing project URL and browser publishable key are retained in `site-config.js`.
+The public website uses the existing `books` and `banners` tables and `site-media` storage bucket.
+Do not place a Supabase service-role key in this file.
 
+If the Supabase tables are unavailable or contain no rows, the public site displays local fallback content instead.
 
-## Homepage author portraits
-- `author-real-portrait.webp` — the author's real portrait, displayed on the left.
-- `author-hero.jpg` — the existing symbolic author portrait, displayed on the right.
-Both files are used by the homepage hero section and should be uploaded to the repository root together with `index.html` and `style.css`.
+## Search visibility
+The homepage includes the Google Search Console HTML meta verification tag, canonical URL, Open Graph/Twitter metadata, and structured data for the author, website, series, and book. `robots.txt` and `sitemap.xml` are included.
