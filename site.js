@@ -51,7 +51,31 @@ async function renderBanners(){
   document.querySelector('.slider-arrow.next')?.addEventListener('click',()=>showSlide(slideIndex+1));
   scheduleSlideAdvance();
 }
-function counter(){const out=document.getElementById('visitor-count-number');if(!out)return;fetch('https://harlanhawk.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>out.textContent=d.count).catch(()=>out.textContent='Currently unavailable');}
-document.addEventListener('DOMContentLoaded',()=>{renderBooks();renderCatalogue();renderDetail();renderBanners();counter();});
+
+const fallbackSettings={
+ coming_eyebrow:'THE WILSON PUPPETS',coming_title:'CLASH OF THE PUPPETS',
+ coming_description:'The story continues.',coming_status:'Coming Next',
+ contact_intro:'For author, publishing, and business inquiries:',
+ contact_email:'h.hawk1976@gmail.com',
+ contact_facebook:'https://www.facebook.com/HarlanHawkAuthor',
+ contact_instagram:'https://www.instagram.com/HarlanHawkAuthor/'
+};
+async function renderSiteSettings(){
+ const settings=await fetchRows('site_settings',Object.entries(fallbackSettings).map(([key,value])=>({key,value})));
+ const values={...fallbackSettings};settings.forEach(x=>{if(x.key in values)values[x.key]=x.value;});
+ const coming=document.getElementById('coming-content');
+ if(coming)coming.innerHTML=`<p class="series">${esc(values.coming_eyebrow)}</p><h2>${esc(values.coming_title)}</h2><p>${esc(values.coming_description)}</p><span>${esc(values.coming_status)}</span>`;
+ const contact=document.getElementById('contact');if(contact){
+  const intro=contact.querySelector('.section-content > p:nth-of-type(1)');
+  if(intro)intro.textContent=values.contact_intro;
+  const email=contact.querySelector('a[href^="mailto:"]');if(email){email.href='mailto:'+values.contact_email;email.textContent=values.contact_email;}
+  const fb=contact.querySelector('a[href*="facebook.com"]');if(fb){fb.href=values.contact_facebook;fb.textContent='Facebook — HARLAN HAWK';}
+  const ig=document.getElementById('contact-instagram');if(ig)ig.href=values.contact_instagram;
+  const footerFb=document.querySelector('.footer-social a[href*="facebook.com"]');if(footerFb)footerFb.href=values.contact_facebook;
+  const footerIg=document.querySelector('.footer-social a[href*="instagram.com"]');if(footerIg)footerIg.href=values.contact_instagram;
+ }
+}
+\nfunction counter(){const out=document.getElementById('visitor-count-number');if(!out)return;fetch('https://harlanhawk.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>out.textContent=d.count).catch(()=>out.textContent='Currently unavailable');}
+document.addEventListener('DOMContentLoaded',()=>{renderBooks();renderCatalogue();renderDetail();renderBanners();renderSiteSettings();counter();});
 window.HH={client,ready};
 })();
